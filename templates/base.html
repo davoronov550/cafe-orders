@@ -11,7 +11,9 @@
     <header class="site-header">
         <a class="brand" href="/">☕ Заказы кафе</a>
         <nav class="site-nav">
-            {% block nav %}{% endblock %}
+            <a href="{% url 'orders_web:list' %}">Заказы</a>
+            <a href="{% url 'orders_web:create' %}">Новый заказ</a>
+            <a href="{% url 'orders_web:revenue' %}">Выручка</a>
         </nav>
     </header>
 

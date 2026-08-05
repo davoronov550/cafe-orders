@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Заказы кафе{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Заказы</h1>
+    <a class="btn btn--primary" href="{% url 'orders_web:create' %}">+ Новый заказ</a>
+</div>
+
+<form class="toolbar" method="get" action="{% url 'orders_web:list' %}">
+    <input class="field" type="text" name="q" value="{{ search }}"
+           placeholder="Поиск по столу или статусу">
+    <select class="field" name="status">
+        <option value="">Все статусы</option>
+        {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if value == active_status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn" type="submit">Найти</button>
+    <a class="btn btn--ghost" href="{% url 'orders_web:list' %}">Сбросить</a>
+</form>
+
+{% if orders %}
+<table class="orders-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Стол</th>
+            <th>Блюда</th>
+            <th class="num">Сумма</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.table_number }}</td>
+            <td>
+                <ul class="dish-list">
+                    {% for item in order.items %}
+                    <li>{{ item.name }} <span class="muted">— {{ item.price }} ₽</span></li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <td class="num">{{ order.total_price }} ₽</td>
+            <td>
+                <span class="badge badge--{{ order.status.value }}">{{ order.status.label }}</span>
+            </td>
+            <td class="actions">
+                <form class="inline-form" method="post"
+                      action="{% url 'orders_web:change_status' order.id %}">
+                    {% csrf_token %}
+                    <select class="field field--sm" name="status">
+                        {% for value, label in status_choices %}
+                        <option value="{{ value }}"
+                            {% if value == order.status.value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn--sm" type="submit">OK</button>
+                </form>
+                <a class="btn btn--sm btn--ghost" href="{% url 'orders_web:edit' order.id %}">Изменить</a>
+                <a class="btn btn--sm btn--danger" href="{% url 'orders_web:delete' order.id %}">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">Заказы не найдены.</p>
+{% endif %}
+{% endblock %}

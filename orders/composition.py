@@ -16,6 +16,7 @@ from orders.application.use_cases.change_status import ChangeStatus
 from orders.application.use_cases.create_order import CreateOrder
 from orders.application.use_cases.delete_order import DeleteOrder
 from orders.application.use_cases.edit_items import EditOrderItems
+from orders.application.use_cases.get_order import GetOrder
 from orders.application.use_cases.list_orders import ListOrders
 from orders.application.use_cases.shift_revenue import CalculateShiftRevenue
 
@@ -37,6 +38,10 @@ def make_create_order(repository: OrderRepositoryPort | None = None) -> CreateOr
 
 def make_delete_order(repository: OrderRepositoryPort | None = None) -> DeleteOrder:
     return DeleteOrder(_repo(repository))
+
+
+def make_get_order(repository: OrderRepositoryPort | None = None) -> GetOrder:
+    return GetOrder(_repo(repository))
 
 
 def make_change_status(repository: OrderRepositoryPort | None = None) -> ChangeStatus:

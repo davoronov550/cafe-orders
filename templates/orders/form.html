@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == "edit" %}Изменить заказ #{{ order.id }}{% else %}Новый заказ{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>{% if mode == "edit" %}Изменить заказ #{{ order.id }}{% else %}Новый заказ{% endif %}</h1>
+    <a class="btn btn--ghost" href="{% url 'orders_web:list' %}">← К списку</a>
+</div>
+
+<form class="card form" method="post">
+    {% csrf_token %}
+
+    <div class="form-row">
+        <label for="{{ form.table_number.id_for_label }}">Номер стола</label>
+        {{ form.table_number }}
+        {% if form.table_number.errors %}<p class="error">{{ form.table_number.errors.0 }}</p>{% endif %}
+    </div>
+
+    <h2>Блюда</h2>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<p class="error">{{ formset.non_form_errors.0 }}</p>{% endif %}
+
+    <div id="items">
+        {% for item_form in formset %}
+        <div class="item-row">
+            {{ item_form.name }}
+            {{ item_form.price }}
+            {% if formset.can_delete %}
+            <label class="del">{{ item_form.DELETE }} удалить</label>
+            {% endif %}
+            {% if item_form.errors %}<p class="error">{{ item_form.errors }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <button type="button" class="btn btn--ghost" id="add-item">+ Добавить блюдо</button>
+
+    <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Сохранить</button>
+    </div>
+</form>
+
+{# Empty template used by the "add dish" button to clone a new row. #}
+<template id="empty-item">
+    <div class="item-row">
+        {{ formset.empty_form.name }}
+        {{ formset.empty_form.price }}
+        {% if formset.can_delete %}
+        <label class="del">{{ formset.empty_form.DELETE }} удалить</label>
+        {% endif %}
+    </div>
+</template>
+
+<script>
+(function () {
+    var addBtn = document.getElementById("add-item");
+    var container = document.getElementById("items");
+    var tmpl = document.getElementById("empty-item");
+    var totalForms = document.getElementById("id_items-TOTAL_FORMS");
+    if (!addBtn || !container || !tmpl || !totalForms) return;
+
+    addBtn.addEventListener("click", function () {
+        var index = parseInt(totalForms.value, 10);
+        var html = tmpl.innerHTML.replace(/__prefix__/g, index);
+        var wrapper = document.createElement("div");
+        wrapper.innerHTML = html.trim();
+        container.appendChild(wrapper.firstChild);
+        totalForms.value = index + 1;
+    });
+})();
+</script>
+{% endblock %}

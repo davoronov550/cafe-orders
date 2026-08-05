@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить заказ #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="card confirm">
+    <h1>Удалить заказ #{{ order.id }}?</h1>
+    <p>Стол {{ order.table_number }} · {{ order.status.label }} · {{ order.total_price }} ₽</p>
+    <ul class="dish-list">
+        {% for item in order.items %}
+        <li>{{ item.name }} <span class="muted">— {{ item.price }} ₽</span></li>
+        {% endfor %}
+    </ul>
+    <p class="warn">Действие необратимо.</p>
+
+    <form method="post" action="{% url 'orders_web:delete' order.id %}">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a class="btn btn--ghost" href="{% url 'orders_web:list' %}">Отмена</a>
+            <button class="btn btn--danger" type="submit">Удалить</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

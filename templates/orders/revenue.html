@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Выручка за смену{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Выручка за смену</h1>
+    <a class="btn btn--ghost" href="{% url 'orders_web:list' %}">← К списку</a>
+</div>
+
+<div class="card revenue">
+    <div class="revenue__total">{{ report.total }} ₽</div>
+    <p class="muted">Оплаченных заказов: {{ report.orders_count }}</p>
+</div>
+{% endblock %}
