@@ -161,6 +161,15 @@ class TestListOrders:
     def test_unrecognised_search_returns_empty(self, seeded):
         assert ListOrders(seeded).execute(search="zzz") == []
 
+    def test_explicit_table_number_filter(self, seeded):
+        result = ListOrders(seeded).execute(table_number=1)
+        assert {o.table_number for o in result} == {1}
+        assert len(result) == 2
+
+    def test_explicit_table_and_status(self, seeded):
+        result = ListOrders(seeded).execute(table_number=1, status=OrderStatus.PAID)
+        assert len(result) == 1
+
 
 class TestCalculateShiftRevenue:
     def test_sums_only_paid_orders(self, repo, make_order):

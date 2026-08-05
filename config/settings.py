@@ -54,7 +54,6 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Third-party
     "rest_framework",
-    "django_filters",
     # Local
     "orders",
 ]
@@ -141,11 +140,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # --- Django REST Framework ------------------------------------------------
 
 REST_FRAMEWORK = {
-    "DEFAULT_FILTER_BACKENDS": [
-        "django_filters.rest_framework.DjangoFilterBackend",
-        "rest_framework.filters.SearchFilter",
-        "rest_framework.filters.OrderingFilter",
-    ],
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 25,
+    # The API uses plain APIViews that call use cases and filter explicitly,
+    # so pagination/filter backends are intentionally not configured. The
+    # custom handler maps domain errors (OrderNotFound -> 404, others -> 400).
+    "EXCEPTION_HANDLER": (
+        "orders.adapters.inbound.api.exception_handler.domain_exception_handler"
+    ),
 }

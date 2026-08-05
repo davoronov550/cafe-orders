@@ -34,9 +34,8 @@ class ListOrders:
         *,
         search: Optional[str] = None,
         status: Optional[OrderStatus] = None,
+        table_number: Optional[int] = None,
     ) -> list[Order]:
-        table_number: Optional[int] = None
-
         if search and search.strip():
             term = search.strip()
             if term.isdigit():

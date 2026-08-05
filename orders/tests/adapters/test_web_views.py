@@ -61,6 +61,12 @@ class TestOrderList:
         response = client.get(reverse("orders_web:list"), {"status": "paid"})
         assert "Заказы не найдены" in response.content.decode()
 
+    def test_invalid_status_param_is_ignored(self, client, order):
+        # A bogus status filter must not crash; it is simply ignored.
+        response = client.get(reverse("orders_web:list"), {"status": "bogus"})
+        assert response.status_code == 200
+        assert f"#{order.id}" in response.content.decode()
+
 
 class TestOrderCreate:
     def test_get_renders_form(self, client):
@@ -135,6 +141,10 @@ class TestOrderDelete:
 
     def test_delete_missing_redirects(self, client):
         response = client.post(reverse("orders_web:delete", args=[999]))
+        assert response.status_code == 302
+
+    def test_confirm_page_missing_redirects(self, client):
+        response = client.get(reverse("orders_web:delete", args=[999]))
         assert response.status_code == 302
 
 

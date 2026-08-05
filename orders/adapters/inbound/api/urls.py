@@ -1,15 +1,20 @@
-"""URL routes for the REST API inbound adapter.
-
-DRF views are wired in Phase 6. Kept as an empty-but-valid urlconf so the
-project boots and the routing skeleton is in place.
-"""
+"""URL routes for the REST API inbound adapter."""
 
 from __future__ import annotations
 
 from django.urls import path
 
+from . import views
+
 app_name = "orders_api"
 
-urlpatterns: list = [
-    # Phase 6: orders CRUD + search + revenue endpoint
+urlpatterns = [
+    path("orders/", views.OrderListCreateView.as_view(), name="list"),
+    path("orders/revenue/", views.RevenueView.as_view(), name="revenue"),
+    path("orders/<int:order_id>/", views.OrderDetailView.as_view(), name="detail"),
+    path(
+        "orders/<int:order_id>/status/",
+        views.OrderStatusView.as_view(),
+        name="change_status",
+    ),
 ]
