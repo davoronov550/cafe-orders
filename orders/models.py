@@ -12,7 +12,6 @@ intentional placeholder so the app boots cleanly.
 
 from __future__ import annotations
 
-# Phase 4 will add:
-# from orders.adapters.outbound.orm import OrderItemModel, OrderModel
-#
-# __all__ = ["OrderModel", "OrderItemModel"]
+from orders.adapters.outbound.orm import OrderItemModel, OrderModel
+
+__all__ = ["OrderModel", "OrderItemModel"]

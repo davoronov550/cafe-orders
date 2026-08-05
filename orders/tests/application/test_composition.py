@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from orders.adapters.outbound.django_repository import DjangoOrderRepository
 from orders.adapters.outbound.memory_repository import InMemoryOrderRepository
 from orders.composition import (
+    default_repository,
     make_change_status,
     make_create_order,
     make_delete_order,
@@ -27,3 +29,13 @@ def test_factories_build_expected_use_cases_with_injected_repo():
     assert isinstance(make_edit_items(repo), EditOrderItems)
     assert isinstance(make_list_orders(repo), ListOrders)
     assert isinstance(make_shift_revenue(repo), CalculateShiftRevenue)
+
+
+def test_default_repository_is_django_adapter():
+    assert isinstance(default_repository(), DjangoOrderRepository)
+
+
+def test_factory_without_repo_falls_back_to_default():
+    # No repo argument -> composition wires the default Django adapter.
+    use_case = make_create_order()
+    assert isinstance(use_case, CreateOrder)

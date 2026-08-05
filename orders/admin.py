@@ -1,9 +1,21 @@
-"""Django admin registrations.
-
-Model registrations are added in Phase 4, together with the ORM models in
-``orders.adapters.outbound.orm``.
-"""
+"""Django admin registrations for the order persistence models."""
 
 from __future__ import annotations
 
-# Phase 4: register OrderModel / OrderItemModel here.
+from django.contrib import admin
+
+from orders.adapters.outbound.orm import OrderItemModel, OrderModel
+
+
+class OrderItemInline(admin.TabularInline):
+    model = OrderItemModel
+    extra = 1
+
+
+@admin.register(OrderModel)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ("id", "table_number", "status", "total_price", "created_at")
+    list_filter = ("status",)
+    search_fields = ("id", "table_number")
+    readonly_fields = ("total_price", "created_at")
+    inlines = [OrderItemInline]
