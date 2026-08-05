@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from enum import Enum
 
+from .exceptions import InvalidOrderData
+
 
 class OrderStatus(Enum):
     """Lifecycle status of an order.
@@ -36,6 +38,20 @@ class OrderStatus(Enum):
     def choices(cls) -> list[tuple[str, str]]:
         """(value, label) pairs, suitable for forms/serializers/ORM choices."""
         return [(status.value, status.label) for status in cls]
+
+    @classmethod
+    def from_value(cls, value: "OrderStatus | str") -> "OrderStatus":
+        """Coerce a stored value (or existing status) into an ``OrderStatus``.
+
+        Raises ``InvalidOrderData`` for anything unrecognised, so the
+        application boundary can surface a clean validation error.
+        """
+        if isinstance(value, cls):
+            return value
+        try:
+            return cls(value)
+        except ValueError as exc:
+            raise InvalidOrderData(f"Неизвестный статус: {value!r}") from exc
 
 
 _LABELS: dict[OrderStatus, str] = {

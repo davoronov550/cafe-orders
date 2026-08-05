@@ -4,7 +4,21 @@ from __future__ import annotations
 
 import pytest
 
+from orders.domain.exceptions import InvalidOrderData
 from orders.domain.value_objects import OrderStatus
+
+
+class TestOrderStatusFromValue:
+    def test_from_string(self):
+        assert OrderStatus.from_value("ready") is OrderStatus.READY
+
+    def test_from_existing_status_is_identity(self):
+        assert OrderStatus.from_value(OrderStatus.PAID) is OrderStatus.PAID
+
+    @pytest.mark.parametrize("bad", ["", "cooking", None, 42])
+    def test_unknown_value_raises(self, bad):
+        with pytest.raises(InvalidOrderData):
+            OrderStatus.from_value(bad)
 
 
 class TestOrderStatusLabels:
