@@ -16,7 +16,13 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load variables from a local .env file if present (no-op in production if
+# real environment variables are set instead).
+load_dotenv(BASE_DIR / ".env")
 
 
 def _env_bool(name: str, default: bool) -> bool:
@@ -147,3 +153,18 @@ REST_FRAMEWORK = {
         "orders.adapters.inbound.api.exception_handler.domain_exception_handler"
     ),
 }
+
+
+# --- Production hardening -------------------------------------------------
+# Applied automatically when DEBUG is off, so local development stays simple
+# while a real deployment gets secure defaults.
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

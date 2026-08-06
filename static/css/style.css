@@ -31,7 +31,30 @@ body {
 }
 
 .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
-.site-nav { display: flex; gap: 1rem; }
+.site-nav { display: flex; gap: 0.25rem; align-items: center; }
+/* Literal colors (not var()) so :visited links keep them — browsers ignore
+   CSS custom properties inside :visited for privacy reasons. */
+.nav-link,
+.nav-link:link,
+.nav-link:visited {
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    color: #6b6b6b;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+.nav-link:hover { color: #a9542b; background: rgba(169, 84, 43, 0.08); }
+.nav-link:focus-visible { outline: 2px solid #a9542b; outline-offset: 2px; }
+.nav-link.is-active,
+.nav-link.is-active:link,
+.nav-link.is-active:visited {
+    color: #a9542b;
+    background: rgba(169, 84, 43, 0.12);
+    font-weight: 600;
+}
 .site-main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
 
 .messages { list-style: none; max-width: 960px; margin: 1rem auto 0; padding: 0 1.5rem; }
@@ -60,6 +83,11 @@ body {
 .btn--danger { color: #b23a2e; border-color: #e6c3bd; }
 .btn--danger:hover { background: #b23a2e; color: #fff; border-color: #b23a2e; }
 .btn--sm { padding: 0.3rem 0.55rem; font-size: 0.8rem; }
+/* Keep intended colors on visited link-buttons. Literal values because
+   :visited ignores CSS custom properties (var()) for privacy. */
+.btn:link, .btn:visited { color: #2b2b2b; }
+.btn--primary:link, .btn--primary:visited { color: #fff; }
+.btn--danger:link, .btn--danger:visited { color: #b23a2e; }
 
 /* Toolbar (search + filter) */
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
